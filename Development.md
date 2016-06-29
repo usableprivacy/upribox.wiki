@@ -19,7 +19,7 @@ This mode is intended for testing new features and debugging the upribox softwar
   Add `--ask-pass` if you changed the default password.
 * from now on, the config can be deployed with `ansible-playbook -i environments/development/inventory site.yml`
 
-#### Production Mode
+### Production Mode
 * copy environments/production/inventory.sample to environments/production/inventory
 * add your RaspberryPi address(es) in the [upriboxes] section in environments/production/inventory
 * run the initial setup with `ansible-playbook -i environments/init/inventory setup.yml`
