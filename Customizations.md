@@ -15,3 +15,11 @@ Connect to your upribox via ssh and create a **interfaces.fact** file in the _/e
 }
 ```
 Make sure to adapt the _ip_,_netmask_,_gateway_, and _dns_ values to reflect your setup. Once you created the interfaces.fact file, run `sudo upri-config.py restart_network` to configure the network device and finally `sudo reboot` to start the upribox with the static IP setup.
+## custom VPN port
+Connect to your upribox via ssh and use the following commands to set a custom _port_ and _protocol_ for the upribox OpenVPN server:
+```
+sudo upri-config.py set_vpn_connection 1194/UDP
+sudo upri-config.py restart_vpn
+sudo upri_conifg.py restart_firewall
+```
+Make sure to use a correct port - protocol combination: valid ports are between _1025_ and _65535_ (**unprivileged ports**), and protocol can be either **UDP** or **TCP**. If you want to access your upribox's VPN server over **443/TCP** (standard HTTPS port) you need to set a custom port-forwarding rule in your router: set your VPN server to a unprivileged TCP port e.g. 4300/TCP and then forward port 443/TCP to port 4300/TCP of your upribox.
